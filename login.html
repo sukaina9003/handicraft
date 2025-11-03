@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Modern Login Form</title>
+     <style>
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-size: 14px;
+            background: rgb(228, 223, 223);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            background-color: rgb(255, 255, 255);
+            width: 320px;
+            padding: 25px;
+            margin: 50px auto 0;
+            border-top: 8px solid rgb(155, 247, 17);
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); 
+        }
+
+        .container h1 {
+            font-size: 26px; 
+            line-height: 24px;
+            padding: 20px 0 30px 0; 
+            text-align: center;
+            color: #333;
+        }
+
+        .input-user {
+            width: 90%;
+            position: relative;
+            margin: 20px auto;
+        }
+
+        .lock, .email {
+            padding: 8px 11px;
+        }
+
+        .text-name {
+            width: 100%;
+            padding: 10px 10px 10px 40px; 
+            border: 1px solid #cccccc;
+            outline: none;
+            border-radius: 6px; 
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .input-user i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: rgb(155, 247, 17);
+            border-right: 1px solid #ccc;
+            line-height: 1;
+        }
+
+        .text-name:hover {
+            background-color: rgba(245, 245, 245, 0.801);
+        }
+
+        .text-name:focus {
+            border: 1px solid rgb(155, 247, 17);
+            box-shadow: 0 0 5px rgba(155, 247, 17, 0.5);
+        }
+
+        .input-use {
+            width: 90%;
+            margin: 15px auto;
+        }
+        
+        .check-button {
+            margin-right: 8px;
+        }
+
+        .input-use label {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .button {
+            width: 100%;
+            height: 40px; 
+            margin-top: 20px;
+            background-color: rgb(155, 247, 17);
+            color: black;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .button:hover {
+            background-color: rgb(130, 220, 14);
+        }
+
+        .a {
+            color: #007bff;
+            font-family: Arial, sans-serif;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        .a:hover {
+            color: rgb(240, 6, 224);
+            text-decoration: underline;
+        }
+
+        #message-box {
+            width: 90%;
+            margin: 10px auto 10px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 14px;
+            display: none; 
+            color: #cc0000;
+            background-color: #fcebeb;
+            border: 1px solid #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+    <h1>Login</h1>
+
+    <div id="message-box"></div> 
+
+    <div class="form-page">
+        
+        <form id="loginForm"> 
+
+            <div class="input-user">
+                <i class="fa fa-user lock"></i>
+                <input type="text" id="username" placeholder="Username" class="text-name" 
+                       required
+                       pattern="[A-Za-z0-9]+" 
+                       title="Username must contain only letters and numbers (no spaces or special characters)."
+                       oninvalid="this.setCustomValidity('Please enter a valid username. Only letters and numbers are allowed.')"
+                       oninput="this.setCustomValidity('')">
+            </div>
+
+            <div class="input-user">
+                <i class="fa fa-envelope email"></i>
+                <input type="email" id="email" placeholder="Email" class="text-name" 
+                       required
+                       oninvalid="this.setCustomValidity('Please enter a valid email address (e.g., user@example.com).')"
+                       oninput="this.setCustomValidity('')">
+            </div>
+
+            <div class="input-user">
+                <i class="fa fa-lock lock"></i>
+                <input type="password" id="password" placeholder="Password" class="text-name" 
+                       required
+                       pattern=".{6,}" 
+                       title="Password must be at least 6 characters long."
+                       oninvalid="this.setCustomValidity('Your password must be at least 6 characters long.')"
+                       oninput="this.setCustomValidity('')">
+            </div>
+
+            <div class="input-use">
+                 <label>Don't have an account? 
+                     <a href="contact us.html" class="a"> <b>Sign Up</b> </a>
+                 </label>
+            </div>
+
+            <div class="input-use">
+                <input type="submit" id="login-btn" class="button" value="Login"> 
+            </div>
+            
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

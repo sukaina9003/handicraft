@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <title>Vceela Art Gallery</title>
+  <style>
+    /* navbar */
+   .navbar {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  padding: 0.8rem 1rem;
+}
+
+.navbar-brand img {
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand img:hover {
+  transform: scale(1.05);
+}
+
+.nav-link {
+  font-size: 18px;
+  color: #333 !important;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #4b54cc !important;
+  transform: translateY(-2px);
+}
+
+.dropdown-menu {
+  background-color: #b9bbbd;
+  border-radius: 10px;
+}
+
+.dropdown-item {
+  color: #131212;
+  transition: all 0.2s ease-in-out;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f1ec;
+  color: #dcae09;
+}
+
+.cart-icon {
+  position: relative;
+  font-size: 24px;
+  color: #000;
+  transition: color 0.3s ease;
+}
+
+.cart-icon:hover {
+  color: #ffc107;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background-color: #efeded;
+  color: #3a3838;
+  font-size: 12px;
+  padding: 2px 5px;
+  border-radius: 50%;
+}
+
+.btn-outline-warning {
+  border-radius: 30px;
+  font-weight: 500;
+}
+
+.btn-dark {
+  border-radius: 30px;
+  font-weight: 500;
+}
+
+@media (max-width: 991px) {
+  .navbar-brand img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .navbar-collapse {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .nav-link {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar {
+    padding: 0.5rem;
+  }
+}
+
+/* HERO SECTION - ENHANCED RESPONSIVENESS */
+.hero {
+  background: url('./image/hero.jpg') center/cover no-repeat;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  position: relative;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 600px;
+  padding: 0 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.input-group {
+  display: flex;
+  width: 100%;
+  max-width: 450px;
+  margin: 20px auto 15px;
+}
+
+.hero-buttons-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.btn-gold, .hero-btn {
+  flex-grow: 1; 
+  min-width: 120px;
+  border-radius: 5px; 
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.btn-gold {
+  background-color: #FFD700;
+  color: black;
+  border: none;
+}
+
+.hero-btn {
+  background-color: #333;
+  color: #fff;
+}
+
+.input-group .form-control {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.input-group .btn {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* --- MOBILE FIXES (< 576px) --- */
+@media (max-width: 576px) {
+  .hero {
+    height: 300px; 
+    padding: 2rem 1rem;
+  }
+
+  .input-group {
+    flex-direction: column; 
+    max-width: 90%;
+    margin: 15px auto 15px;
+  }
+
+  .input-group .form-control,
+  .input-group .btn {
+    width: 100%; 
+    margin: 0 0 10px 0; 
+    border-radius: 5px !important; 
+  }
+  
+  .hero-buttons-container {
+    flex-direction: column;
+    max-width: 90%;
+    gap: 10px;
+  }
+
+  .btn-gold, .hero-btn {
+    width: 100%; 
+    flex-grow: 0;
+  }
+}
+/* REST OF THE CODE (NO HERO) */
+
+@media (max-width: 991px) {
+  .vertical-divider {
+    display: none;
+  }
+
+  .vert-slider {
+    height: 300px;
+  }
+}
+
+.section-card {
+  background: #ffffff;
+  padding: 1.25rem;
+  border-radius: 10px;
+}
+
+.left-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.thumb-img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+@media (min-width: 992px) {
+  .thumb-img {
+    height: 70px;
+  }
+}
+
+.time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.ajrak-section {
+  font-family: 'Poppins', sans-serif;
+}
+
+.section-heading {
+  font-weight: 700;
+  font-size: 26px;
+  color: #333;
+}
+
+.section-text {
+  color: #555;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.underline {
+  width: 60px;
+  height: 4px;
+  background: #c2185b;
+  margin: 10px auto 20px 0;
+  border-radius: 2px;
+}
+
+.btn-custom {
+  background-color: #c2185b;
+  color: white;
+  font-weight: 500;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 30px;
+  transition: 0.3s ease;
+}
+
+.btn-custom:hover {
+  background-color: #a5114a;
+  transform: translateY(-2px);
+}
+
+.slide-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.4s ease, box-shadow 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.slide-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: #c2185b;
+  border-radius: 50%;
+  padding: 10px;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+}
+
+@media (max-width: 768px) {
+  .slide-img {
+    height: 150px;
+  }
+}
+
+.section-card {
+  padding: 4rem 2rem;
+}
+
+.section-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.section-subheading {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.section-text {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.right-img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.vase-card {
+  margin-bottom: 15px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.vase-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.vase-card:hover img {
+  transform: scale(1.05);
+}
+
+h2 {
+  font-weight: 600;
+  color: #333;
+}
+
+p {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.btn-warning {
+  background-color: #e0a800;
+  border: none;
+  border-radius: 30px;
+  font-weight: 500;
+}
+
+.btn-warning:hover {
+  background-color: #c69500;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+h5 {
+  font-weight: 500;
+}
+
+img.rounded-circle {
+  object-fit: cover;
+  border: 3px solid #ddd;
+  padding: 3px;
+}
+
+a i {
+  font-size: 1.2rem;
+  color: #555;
+  margin: 0 5px;
+  transition: 0.3s;
+}
+
+a i:hover {
+  color: #000;
+}
+
+.spotlight-box {
+  background-color: #df8989a8;
+  border-radius: 15px;
+  padding: 25px 30px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: visible;
+}
+
+.floating-image {
+  position: relative;
+  top: -70px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  z-index: 2;
+}
+
+.floating-image:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.spotlight-box {
+  min-height: 300px;
+}
+
+@media (max-width: 992px) {
+  .floating-image {
+    top: -50px;
+  }
+
+  .spotlight-box {
+    padding: 20px;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-image {
+    top: 0;
+  }
+
+  .spotlight-box {
+    text-align: center;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .spotlight-box {
+    padding: 15px;
+    border-radius: 10px;
+  }
+}
+
+.content-box,
+.image-box {
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f8f9fa;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin-top: 40px;
+}
+
+.object-cover {
+  object-fit: cover;
+  display: block;
+  height: 100%;
+}
+
+@media (max-width: 767.98px) {
+  .content-box {
+    padding: 1rem;
+    height: auto;
+    margin-top: 20px;
+  }
+
+  .content-box h3 {
+    font-size: 1.1rem;
+  }
+
+  .image-box {
+    height: 150px;
+    margin-top: 20px;
+  }
+}
+
+.purple-box {
+  border: 3px solid purple;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(128, 0, 128, 0.5);
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.custom-link {
+  font-weight: 600;
+  text-decoration: none;
+  color: purple;
+  transition: 0.3s;
+}
+
+.custom-link:hover {
+  color: darkviolet;
+  text-decoration: underline;
+}
+
+.section-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 128, 0, 0.2);
+  padding: 20px;
+  border: 3px solid green;
+  margin-bottom: 90px;
+}
+
+.left-image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.left-image-wrap img {
+  max-width: 100%;
+  width: 360px;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.gold-underline {
+  width: 80px;
+  height: 6px;
+  border-radius: 6px;
+  margin: 14px 0 22px 0;
+  background: linear-gradient(90deg, #d4af37, #f7d77a);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+}
+
+.carousel-img {
+  height: 220px;
+  object-fit: cover;
+  border-radius: 25px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.carousel-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 767.98px) {
+  .carousel-img {
+    height: 160px;
+    border-radius: 20px;
+  }
+}
+
+.hero-section {
+  padding: 3rem 0;
+}
+
+.hero-image {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: .5rem;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+}
+
+.info-card-wrap {
+  margin-top: -80px;
+}
+
+.info-card {
+  border-radius: 12px;
+  padding: 1.8rem;
+  margin-bottom: 150px;
+  margin-right: 60px;
+  box-shadow: 0 20px 20px 20px rgba(23, 25, 27, 0.516);
+  background: linear-gradient(180deg, #ffffff, #fbfbfd);
+  height: 100%;
+}
+
+@media (max-width: 767.98px) {
+  .hero-image {
+    height: 320px;
+  }
+
+  .info-card-wrap {
+    margin-top: 1.5rem;
+  }
+
+  .info-card {
+    margin-right: 0;
+    margin-bottom: 2rem;
+    padding: 1.2rem;
+  }
+}
+
+.link-with-arrow {
+  font-size: 1.1rem;
+  text-decoration: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.link-with-arrow span {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.link-with-arrow:hover span {
+  transform: translateX(5px);
+}
+
+@media (max-width: 575.98px) {
+  .section-heading {
+    font-size: 1.4rem;
+  }
+
+  .section-subheading {
+    font-size: 1rem;
+  }
+
+  .section-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .section-card {
+    margin-bottom: 30px;
+  }
+}
+
+.seller-section {
+  background: #f4f4f4;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 25px;
+  transition: all 0.3s ease;
+}
+
+.seller-section:hover {
+  background: #e9ecef;
+}
+
+.seller-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.seller-info img {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  object-fit: cover;
+}
+
+.seller-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seller-name i {
+  color: #333;
+}
+
+.bi-star-fill {
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.bi-star-fill.active {
+  color: gold;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-icons i {
+  font-size: 20px;
+  color: #555;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.social-icons i:hover {
+  color: #007bff;
+}
+
+@media (max-width: 992px) {
+  .product-row {
+    flex-direction: column;
+  }
+
+  .seller-info {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .seller-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .seller-info img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+.footer-section {
+  background-color: #f8f9fa;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.footer-logo img {
+  width: 200px;
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.footer-links a {
+  color: #555;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+.footer-links a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+.footer-info-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.footer-info {
+  min-width: 180px;
+}
+
+.footer-info h6 {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.social-icons i {
+  font-size: 22px;
+  margin: 0 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social-icons i:hover {
+  color: #007bff;
+}
+
+.payment-icons img {
+  width: 45px;
+  margin: 0 5px;
+}
+
+@media (max-width: 768px) {
+  .footer-info-section {
+    gap: 20px;
+  }
+
+  .footer-info {
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-info-section {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-links a {
+    display: block;
+    margin: 5px 0;
+  }
+}
+
+footer {
+  background-color: #abaeb0;
+  padding: 10px 0;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  border-top: 1px solid #ddd;
+}
+
+footer a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ENHANCED RESPONSIVE STYLES */
+.container,
+.container-fluid {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    font-size: 1.4rem;
+  }
+
+  p,
+  .section-text {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 576px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  p,
+  .section-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .thumb-img {
+    height: 60px !important;
+  }
+
+  .col-4 p {
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .ajrak-section .row {
+    flex-direction: column;
+  }
+
+  .ajrak-left {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .carousel-item .col-3 {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-item .col-3 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .vase-section .col-md-3 {
+    margin-bottom: 15px;
+  }
+
+  .vase-card {
+    height: 200px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #design .col-md-4 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+@media (max-width: 576px) {
+  #design .col-md-4 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .spotlight-box .col-md-6:last-child {
+    margin-top: 2rem;
+  }
+
+  .spotlight-box img {
+    height: 300px !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .content-box,
+  .image-box {
+    height: auto !important;
+    margin-top: 15px;
+  }
+
+  .content-box {
+    padding: 1.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .purple-box .col-md-6:first-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .flex-md-row {
+    flex-direction: column !important;
+  }
+
+  .input-group {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-card .row {
+    flex-direction: column-reverse;
+  }
+
+  .left-image-wrap {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-image {
+    height: 300px !important;
+  }
+
+  .info-card {
+    margin-right: 0 !important;
+    margin-bottom: 2rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .d-flex.flex-md-row {
+    flex-direction: column !important;
+  }
+
+  .flex-fill {
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .text-center img {
+    margin: 10px !important;
+    width: 100px !important;
+    height: 80px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-info-section {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .footer-links a {
+    display: block;
+    margin: 5px 0;
+  }
+
+  .footer-logo img {
+    width: 150px;
+  }
+}
+
+.btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-lg {
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    padding-top: 1rem;
+  }
+
+  .nav-item {
+    margin-bottom: 0.5rem;
+  }
+
+  .d-flex.align-items-center.gap-3 {
+    justify-content: center;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+}
+
+.carousel-item img {
+  width: 100%;
+}
+
+@media (max-width: 576px) {
+
+  .container,
+  .container-fluid {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .section-card {
+    padding: 1.5rem 1rem !important;
+  }
+}
+
+.aspect-ratio-box {
+  position: relative;
+  width: 100%;
+  padding-top: 75%;
+}
+
+.aspect-ratio-box img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+  </style>
+</head>
+
+<body>
+  <!-- navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="#">
+        <img src="./image/logo.png" alt="Logo" style="width: 80px; height: 80px; object-fit: contain;">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active px-3" href="Index.html"
+              style="color: white; background-color: #FFC107; border-radius: 50px; font-weight: 600;">
+              Home
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-dark px-3" href="#" id="navbarDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              About Us
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="Iron.html">Iron Handicrafts</a></li>
+              <li><a class="dropdown-item" href="glass.html">Glass Handicrafts</a></li>
+              <li><a class="dropdown-item" href="brass.html">Brass Handicrafts</a></li>
+              <li><a class="dropdown-item" href="candle.html">Candle Accessories</a></li>
+              <li><a class="dropdown-item" href="additional.html">Additional Products</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-dark px-3" href="#" id="galleryDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Gallery
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="galleryDropdown">
+              <li><a class="dropdown-item" href="gellery.html">GALLERY</a></li>
+              <li><a class="dropdown-item" href="wood.html">Wood Handicrafts</a></li>
+              <li><a class="dropdown-item" href="Aluminium.html">Aluminium Handicrafts</a></li>
+              <li><a class="dropdown-item" href="handicraft-decor.html">Handicraft Decorative</a></li>
+              <li><a class="dropdown-item" href="tableware.html">Table Wares</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-dark px-3" href="product.html">Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-dark px-3" href="faqs.html">FAQs</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" class="cart-icon" data-bs-toggle="modal" data-bs-target="#cartModal">
+            <i class="bi bi-cart3" style="color: #5D2C7B; font-size: 1.5rem; position: relative;"></i>
+            <span class="cart-badge bg-danger" id="cart-badge"
+              style="position: absolute; top: -5px; right: -10px; padding: 3px 8px; border-radius: 50%; background-color: red; color: white; font-size: 0.75rem; font-weight: bold; z-index: 10;">0</span>
+          </a>
+         <a href="contact us.html"> <button class="btn btn-outline-danger px-4" style="border-radius: 30px;">Contact Us</button></a>
+          <a href="login.html" style="border-radius: 30px;"><button class="btn btn-dark px-4">login</button></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header text-white" style="background-color: #5D2C7B;">
+                <h5 class="modal-title fw-bold" id="cartModalLabel">Your Shopping Cart</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr class="table-light">
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-items-container">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-between">
+                <h5>Total: <span class="fw-bold text-success" id="cart-total">$0.00</span></h5>
+                <button class="btn btn-primary px-4" style="background-color: #5D2C7B; border-color: #5D2C7B;"
+                        data-bs-target="#checkoutModal" data-bs-toggle="modal" data-bs-dismiss="modal" id="checkout-btn">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header text-white" style="background-color: #5D2C7B;">
+                <h5 class="modal-title fw-bold" id="checkoutModalLabel">Finalize Your Order</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6 class="mb-3">Shipping & Payment</h6>
+                <form id="paymentForm" class="needs-validation" novalidate> 
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                        <div class="invalid-feedback" id="fullNameFeedback">
+                            Please enter your name. (Name cannot be only numbers).
+                        </div>
+                        <div class="valid-feedback" id="fullNameValidFeedback" style="display: none;">
+                            Valid Name!
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="shippingAddress" class="form-label">Shipping Address</label>
+                        <textarea class="form-control" id="shippingAddress" rows="2" placeholder="Enter your complete shipping address" required></textarea>
+                        <div class="invalid-feedback">
+                            Yeh zaroori hai! Kripya apna poora address bharein.
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="paymentMethod" class="form-label">Payment Method</label>
+                        <select class="form-select" id="paymentMethod" required>
+                            <option value="" disabled selected>--- Select Payment Option ---</option>
+                            <option>Credit/Debit Card</option>
+                            <option>UPI/Net Banking</option>
+                            <option>Cash on Delivery</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            Yeh zaroori hai! Kripya payment method chunein.
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cardNumber" class="form-label">Card Number (Simulated)</label>
+                        <input type="text" class="form-control" id="cardNumber" value="**** **** **** 4242" disabled>
+                    </div>
+                </form>
+
+                <div class="card bg-light mt-4">
+                    <div class="card-body">
+                        <h6 class="card-title mb-3">Order Summary</h6>
+                        <p class="d-flex justify-content-between"><span>Subtotal (Items):</span> <span id="summarySubtotal">--</span></p>
+                        <p class="d-flex justify-content-between"><span>Shipping:</span> <span id="summaryShipping">--</span></p>
+                        <hr>
+                        <p class="d-flex justify-content-between fs-5 fw-bold text-danger"><span>Grand Total:</span> <span id="summaryGrandTotal">--</span></p>
+                    </div>
+                </div>
+                <p class="text-muted mt-2" style="font-size: 0.8em;">Clicking "Place Order" will complete the simulated transaction.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-success" id="placeOrderBtn" style="background-color: #28a745; border-color: #28a745;" form="paymentForm">Place Order (<span id="placeOrderTotal">--</span>)</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="fw-bold mb-4">Discover Unique Handmade Treasures from Pakistan</h1>
+      <p style="color: white;">Explore a vibrant collection of traditional crafts and exquisite handmade products that
+        celebrate the rich
+        heritage of Pakistan.Join us in supporting local artisans and find the perfect piece that speaks to your heart.
+      </p>
+      <div class="input-group mb-4">
+        <input type="text" class="form-control" placeholder="Search products..." aria-label="Search">
+        <button class="btn btn-dark" type="button">Search</button>
+      </div>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="#" class="btn btn-gold btn-lg">Shop Now</a>
+        <a href="#" class="btn btn-outline-light btn-lg">Become a Member</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container my-5">
+    <div class="section-card">
+      <div class="row gy-3 align-items-center">
+
+        <div class="col-12 col-md-4">
+          <img src="./image/side flower.jpg" alt="Beach scene" class="left-img">
+        </div>
+
+        <div class="col-12 col-md-4 text-center text-md-start">
+          <hr style="width: 60px; height: 6px;color:  #fbff00; ">
+          <h2 class="mb-2">VCEELA ART GALLERY</h2>
+          <p class="mb-3">Celebrate the brilliance of our artists and connect through shared creativity, wherever you
+            are.</p>
+          <h3 style="padding-bottom: 10px;">ART KARI</h3>
+          <div>
+            <a href="#" class="btn btn-warning px-4 py-2 rounded-pill">Explore</a>
+          </div>
+        </div>
+
+        <!-- Right Side: 9 Images in 3x3 Grid -->
+        <div class="col-12 col-md-4">
+          <div class="row g-2">
+            <div class="col-4">
+              <a href="https://example.com/1" target="_blank" style="text-decoration: none;">
+                <img class="thumb-img w-100" src="./image/nech1.jpg" alt="Thumb 1">
+                <p class="text-center mt-1">Jewlery</p>
+              </a>
+            </div>
+            <div class="col-4">
+              <a href="https://example.com/2" target="_blank" style="text-decoration: none;">
+                <img class="thumb-img w-100" src="./image/planters.png" alt="Thumb 2">
+                <p class="text-center mt-1">Planters</p>
+              </a>
+            </div>
+            <div class="col-4">
+              <a href="https://example.com/3" target="_blank" style="text-decoration: none;">
+                <img class="thumb-img w-100" src="./image/purs.jpg" alt="Thumb 3">
+                <p class="text-center mt-1">Bag & <br> Purse</p>
+              </a>
+            </div>
+            <div class="col-4">
+              <a href="https://example.com/4" target="_blank" style="text-decoration: none;">
+                <img class="thumb-img w-100" src="./image/cloth.png" alt="Thumb 4">
+                <p class="text-center mt-1">Clothing</p>
+              </a>
+            </div>
+            <div class="col-4">
+              <a href="https://example.com/5" target="_blank" style="text-decoration: none;">
+                <img class="thumb-img w-100" src="./image/footwear.png">
+                <p class="text-center mt-1">footwear</p>
+              </a>
+            </div>
+            <div class="col-4">
+              <a href="https://example.com/6" target="_blank" style="text-decoration: none;">
+                <img class="thumb-img w-100" src="./image/home_decor.jpg">
+                <p class="text-center mt-1">home_decor</p>
+              </a>
+            </div>
+            <div class="col-4">
+              <a href="https://example.com/7" target="_blank" style="text-decoration: none;">
+                <img class="thumb-img w-100" src="./image/wall_decore.png" style="width: 1px; height: 100px;">
+                <p class="text-center mt-1">wall_decor</p>
+              </a>
+            </div>
+            <div class="col-4">
+              <a href="https://example.com/8" target="_blank" style="text-decoration: none;">
+                <img class="thumb-img w-100" src="./image/camelsk.png" style="width: 1px; height: 100px;">
+                <p class="text-center mt-1">camel_skin</p>
+              </a>
+            </div>
+            <div class="col-4">
+              <a href="https://example.com/9" target="_blank" style="text-decoration: none;">
+                <img class="thumb-img w-100" src="./image/andmore.png" style="width: 1px; height: 100px;">
+                <p class="text-center mt-1">and_more</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2nd section -->
+
+  <section class="ajrak-section container py-5">
+
+    <!-- AJRAK Section -->
+    <div class="row align-items-center mb-5">
+      <div class="col-md-3 text-center text-md-start mb-4 mb-md-0">
+        <h2 class="section-heading">AJRAK</h2>
+        <div class="underline"></div>
+        <p class="section-text">Relish the hues and blues of traditional handmade Ajrak brought to you by the skillful
+          artisans of interior villages in Sindh.</p>
+        <button class="btn btn-custom">View All</button>
+      </div>
+
+      <div class="col-md-9">
+        <div id="ajrakCarousel1" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+
+            <div class="carousel-item active">
+              <div class="row g-3">
+                <div class="col-3"><img src="./image/ajrak1.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/ajrak2.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/ajrak3.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/ajrak4.jpg" class="slide-img" alt=""></div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="row g-3">
+                <div class="col-3"><img src="./image/ajrak 5.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/ajrak6.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/ajrak7.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/ajrak8.jpg" class="slide-img" alt=""></div>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#ajrakCarousel1" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#ajrakCarousel1" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KHUSSA Section -->
+    <div class="row align-items-center mb-5">
+      <div class="col-md-3 text-center text-md-start mb-4 mb-md-0">
+        <h2 class="section-heading">KHUSSA</h2>
+        <div class="underline"></div>
+        <p class="section-text">Choose from a variety of traditional footwear products crafted with love by our skillful
+          artisans.</p>
+        <button class="btn btn-custom">View All</button>
+      </div>
+
+      <div class="col-md-9">
+        <div id="ajrakCarousel2" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+
+            <div class="carousel-item active">
+              <div class="row g-3">
+                <div class="col-3"><img src="./image/khusa1.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/khusa2.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/khusa3.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/khusa4.jpg" class="slide-img" alt=""></div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="row g-3">
+                <div class="col-3"><img src="./image/khusa5.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/khusa6.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/khusa7.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/khusa8.jpg" class="slide-img" alt=""></div>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#ajrakCarousel2" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#ajrakCarousel2" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JEWELRY Section -->
+    <div class="row align-items-center">
+      <div class="col-md-3 text-center text-md-start mb-4 mb-md-0">
+        <h2 class="section-heading">JEWELRY</h2>
+        <div class="underline"></div>
+        <p class="section-text">Browse through a wide range of jewelry products handcrafted beautifully by artisans from
+          Pakistan.</p>
+        <button class="btn btn-custom">View All</button>
+      </div>
+
+      <div class="col-md-9">
+        <div id="ajrakCarousel3" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+
+            <div class="carousel-item active">
+              <div class="row g-3">
+                <div class="col-3"><img src="./image/JEWELRY1.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/JEWELRY2.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/JEWELRY3.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/JEWELRY4.jpg" class="slide-img" alt=""></div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="row g-3">
+                <div class="col-3"><img src="./image/JEWELRY5.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/JEWELRY6.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/JEWELRY7.jpg" class="slide-img" alt=""></div>
+                <div class="col-3"><img src="./image/JEWELRY8.jpg" class="slide-img" alt=""></div>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#ajrakCarousel3" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#ajrakCarousel3" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+
+  <!-- 3RD SECTION -->
+
+  <section class="container my-7">
+    <div class="section-card">
+      <div class="row align-items-center gy-4">
+        <!-- Left: heading + paragraph + button -->
+        <div class="col-12 col-md-6 text-md-start text-center">
+          <h2 class="section-heading">Vceela IRL</h2>
+          <h3 class="section-subheading">Step out of the screen. Into the story.</h3>
+          <p class="section-text">
+            Vceela IRL is where our online world meets real life — where artists, makers, and dreamers gather to learn,
+            share, and create together. Whether it's a pottery workshop, an embroidery class, or a meetup of creative
+            souls, these moments bring our community to life.
+          </p>
+          <a href="#" class="hero-btn">Discover the experiences</a>
+        </div>
+
+
+        <!-- Right: image -->
+        <div class="col-12 col-md-6 order-md-2 text-center">
+          <img src="./image/side man.webp" alt="Craftsman" class="right-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4th section -->
+  <section class="vase-section py-4">
+    <div class="container">
+      <div class="row">
+
+        <!-- Left Column (2 small images) -->
+        <div class="col-md-3">
+          <div class="vase-card" style="height:210px;">
+            <img src="./image/pic1.webp" alt="Vase 1">
+          </div>
+          <div class="vase-card" style="height:210px;">
+            <img src="./image/pic2.webp" alt="Vase 2">
+          </div>
+        </div>
+
+        <!-- Middle Large Vase -->
+        <div class="col-md-3">
+          <div class="vase-card" style="height:430px;">
+            <img src="./image/pic3.webp" alt="Vase 3">
+          </div>
+        </div>
+
+        <!-- Middle with 2 small vases -->
+        <div class="col-md-3">
+          <div class="vase-card" style="height:210px;">
+            <img src="./image/pic4.webp" alt="Vase 4">
+          </div>
+          <div class="vase-card" style="height:210px;">
+            <img src="./image/pic5.webp" alt="Vase 6">
+          </div>
+        </div>
+
+        <!-- Right Column (1 big image) -->
+        <div class="col-md-3">
+          <div class="vase-card" style="height:430px;">
+            <img src="./image/pic6.webp" alt="Vase 5">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5th section -->
+  <section class="container text-center my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <h2 class="mb-3">Blue Pottery: Art That Holds a Legacy</h2>
+        <p class="mb-4">
+          Crafted with natural colors and ancient techniques, each piece of blue pottery tells a story.
+          From table vases to statement décor, explore timeless beauty glazed in tradition.
+        </p>
+        <button class="btn btn-warning px-4 py-2">
+          Explore the Collection
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6th section -->
+  <section class="container my-5 text-center" id="design">
+    <!-- Section Heading -->
+    <h2 class="mb-2">Spotlight</h2>
+    <h5 class="mb-4 text-muted">Who Are We Following Today?</h5>
+    <p class="mb-5">
+      Meet the incredible artists and artisans behind the handmade magic.
+      Discover their work. Follow their journey. Support their <br> craft.
+    </p>
+
+    <!-- Profiles Row -->
+    <div class="row justify-content-center">
+
+      <!-- Profile 1 -->
+      <div class="col-md-4 mb-4">
+        <img src="./image/business1.jpg" class="rounded-circle mb-3" alt="Eman" width="120" height="120">
+        <h5>Eman</h5>
+        <p class="text-muted">Artist</p>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+      </div>
+
+      <!-- Profile 2 -->
+      <div class="col-md-4 mb-4">
+        <img src="./image/business2.jpg" class="rounded-circle mb-3" alt="Zunaira" width="120" height="120">
+        <h5>Zunaira</h5>
+        <p class="text-muted">Visual Artist</p>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+      </div>
+
+      <!-- Profile 3 -->
+      <div class="col-md-4 mb-4">
+        <img src="./image/business3.jpg" class="rounded-circle mb-3" alt="Fatima Aslam" width="120" height="120">
+        <h5>Fatima Aslam</h5>
+        <p class="text-muted">Artist</p>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-behance ms-2"></i></a>
+      </div>
+      <!-- profile 4 -->
+      <div class="col-md-4 mb-4">
+        <img src="./image/business4.jpg" class="rounded-circle mb-3" alt="Eman" width="160" height="160">
+        <h5>Zunaira Rashid</h5>
+        <p class="text-muted">Artist</p>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+      </div>
+
+      <!-- Profile 5 -->
+      <div class="col-md-4 mb-4">
+        <img src="./image/business5.jpg" class="rounded-circle mb-3" alt="Zunaira" width="120" height="120">
+        <h5>Dania Z. Qureshi</h5>
+        <p class="text-muted">Abstract Artist</p>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+      </div>
+
+      <!-- Profile 6 -->
+      <div class="col-md-4 mb-4">
+        <img src="./image/business6.jpg" class="rounded-circle mb-3" alt="Fatima Aslam" width="120" height="120">
+        <h5>Rimsha Nasir</h5>
+        <p class="text-muted">Artist</p>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-behance ms-2"></i></a>
+      </div>
+    </div>
+  </section>
+  <!-- 7th section -->
+  <section class="container my-5">
+    <div class="row align-items-center spotlight-box flex-column-reverse flex-md-row">
+
+      <!-- Left: Text -->
+      <div class="col-md-6 text-center">
+        <h2 class="fw-bold mb-3" style="color:#2c3e50;">Skill Match by <span style="color:#f39c12;">Vceela</span></h2>
+        <h6 class="mb-4" style="color:#555;">Your Ideas, Their Craft.</h6>
+        <p style="color:#6c757d; line-height:1.7;">
+          Looking for <strong>custom embroidery, mural painting, block printing,</strong> or handcrafted packaging?
+          <br><br>
+          Post your requirement and let skilled artisans reach out to bring your vision to life.
+          <br><br>
+          Whether you're a brand, boutique, or an individual with a special project —
+          we're here to connect you with the right maker.
+        </p>
+        <button class="btn btn-warning px-4 py-2 mt-3 rounded-pill shadow-sm fw-semibold">Find a Maker</button>
+      </div>
+
+      <!-- Right: Image -->
+      <div class="col-md-6 text-center mb-3 mb-md-0">
+        <img src="./image/sideman7.webp" alt="Skill Match" class="img-fluid rounded-4 shadow-sm"
+          style="max-width: 100%; height: auto; object-fit: cover;">
+      </div>
+
+    </div>
+  </section>
+  <!-- 8th section -->
+  <section class="container my-7">
+    <div class="row g-3">
+      <!-- 1st: Text -->
+      <div class="col-12 col-md-3">
+        <div class="content-box d-flex flex-column justify-content-center align-items-center text-center p-3">
+          <h3 class="mb-9">Handmade <br>Heritage </h3>
+        </div>
+      </div>
+
+      <!-- 2nd: Image (400px) -->
+      <div class="col-12 col-md-3">
+        <div class="image-box">
+          <img src="./image/pic7.webp" alt="Image 1" class="w-100 h-100 object-cover">
+        </div>
+      </div>
+
+      <!-- 3rd: Text -->
+      <div class="col-12 col-md-3">
+        <div class="content-box d-flex flex-column justify-content-center align-items-center text-center p-3">
+          <h3 class="mb-2">Living Art</h3>
+        </div>
+      </div>
+
+      <!-- 4th: Image (400px) -->
+      <div class="col-12 col-md-3">
+        <div class="image-box">
+          <img src="./image/pic8.webp" alt="Image 2" class="w-100 h-100 object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9th section -->
+
+  <section class="container my-5">
+    <div class="row align-items-center purple-box">
+
+      <!-- Left Side (Image) -->
+      <div class="col-md-6 p-0">
+        <img src="./image/sidewomen.webp" alt="Sample Image" class="img-fluid w-100 h-100">
+      </div>
+
+      <!-- Right Side (Text + Link) -->
+      <div class="col-md-6 p-4">
+        <h2 class="ms-3" style="text-align: center;">Forbes covers Vceela</h2>
+        <p class="ms-4" style="text-align: center;">
+          The Flower Craft Artisan From Hazara
+
+        </p>
+        <div class="text-center">
+          <a href="#" class="custom-link">
+            Read More <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10th Section -->
+
+  <section class="container my-5">
+    <div class="d-flex flex-column flex-md-row rounded shadow overflow-hidden align-items-stretch">
+
+      <!-- Left Div (Gold with Search Bar) -->
+      <div class="flex-fill text-dark p-5 d-flex flex-column justify-content-center" style="background-color: gold;">
+        <h2 class="mb-3 text-center">Looking for Something Special?</h2>
+
+        <p class="text-center mb-2">
+          Use the search bar below to explore Pakistan's rich world of handmade crafts.
+        </p>
+        <p class="text-center mb-4">
+          Find unique products by artisans from every corner of the country — from khussas to calligraphy to pottery,
+          it's all just a search away.
+        </p>
+
+        <div class="input-group w-75 mx-auto">
+          <input type="text" class="form-control rounded-start" placeholder="Search...">
+          <button class="btn btn-dark rounded-end">Go</button>
+        </div>
+      </div>
+
+      <!-- Right Div (Black with Button) -->
+      <div class="flex-fill text-white p-5 d-flex flex-column justify-content-center" style="background-color: black;">
+        <h2 class="mb-3 text-center" style="color: white;">Still Didn't Find What You're Looking For?</h2>
+
+        <p class="text-center mb-2" style="color: white;">
+          No worries — we're here to help.
+        </p>
+        <p class="text-center mb-2" style="color: white;">
+          Tell us what you're looking for and our team will personally assist you in finding the perfect piece, even if
+          it's not listed on the site.
+        </p>
+        <p class="text-center mb-4" style="color: white;">
+          We work directly with artisans and can track down rare crafts on request.
+        </p>
+
+        <div class="d-flex justify-content-center">
+          <button class="btn btn-warning">Help Me Find It</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 11 Section -->
+
+  <section class="container my-7">
+    <div class="section-card">
+      <div class="row align-items-center">
+        <!-- Left: centered image -->
+        <div class="col-12 col-md-6">
+          <div class="left-image-wrap">
+            <img src="./image/side truck.webp" alt="Sample image">
+          </div>
+        </div>
+
+        <!-- Right: heading, gold underline, paragraph, button -->
+        <div class="col-12 col-md-6">
+          <h2 class="section-heading">Truck Art Treasures</h2>
+          <div class="gold-underline" aria-hidden="true"></div>
+          <p class="section-text">Bursting with color and story, Pakistan's iconic truck art comes to <br> life in
+            hand-painted décor, accessories, and gifts. Each piece is <br> crafted by artisans — preserving heritage
+            while empowering livelihoods.</p>
+
+
+          <div class="text-center">
+            <a href="#" class="custom-link">
+              Read More <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 12 section - Fixed Ajrak Section -->
+  <section class="container my-5">
+    <div class="row align-items-center">
+
+      <!-- Left Side - Large Image -->
+      <div class="col-md-7 mb-4 mb-md-0">
+        <div class="position-relative">
+          <img src="./image/section la image.webp" alt="Ajrak Heritage" class="img-fluid rounded-3 shadow"
+            style="height: 500px; width: 100%; object-fit: cover;">
+          <div class="position-absolute bottom-0 start-0 p-4 text-white"
+            style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;">
+            <h3 class="mb-2">Traditional Ajrak Craft</h3>
+            <p class="mb-0">Centuries-old block printing techniques</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Info Card -->
+      <div class="col-md-5">
+        <div class="bg-light p-4 rounded-3 shadow" style="border-left: 5px solid #d4af37;">
+          <h3 class="fw-bold mb-3 text-dark">Ajrak: Where Heritage Meets Handcraft</h3>
+          <p class="text-muted mb-3">
+            Woven into the culture of Sindh for centuries, Ajrak is more than just fabric —
+            it's a symbol of identity, pride, and tradition. Each piece is handcrafted using
+            age-old techniques of block printing and natural dyes.
+          </p>
+          <p class="fw-semibold text-dark mb-4">
+            At Vceela, we bring you authentic Ajrak directly from the artisans who carry
+            this legacy forward, one print at a time.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-warning text-dark">Hand Block Printed</span>
+            <span class="badge bg-warning text-dark">Natural Dyes</span>
+            <span class="badge bg-warning text-dark">Traditional Patterns</span>
+          </div>
+
+          <div class="d-flex gap-3 mt-4">
+            <button class="btn btn-warning px-4 py-2">
+              <i class="bi bi-eye me-2"></i>View Collection
+            </button>
+            <button class="btn btn-outline-dark px-4 py-2">
+              <i class="bi bi-heart me-2"></i>Save
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 13 section -->
+
+  <section class="container my-7">
+    <div class="row align-items-center">
+
+      <!-- Left Side -->
+      <div class="col-md-6 d-flex flex-column">
+        <!-- Top Two Text Blocks -->
+        <div class="d-flex flex-column flex-md-row gap-4 mb-4">
+          <div class="flex-fill p-3 rounded shadow-sm bg-dark">
+            <h3 class="fw-semibold" style="text-align: center; color: white;">Key Stats <br>and <br> Numbers </h3>
+          </div>
+          <div class="flex-fill p-3 rounded shadow-sm bg-light">
+            <h3 class="fw-semibold" style="text-align: center; margin-top: 10px;">97,000+</h3>
+            <p style="text-align: center;">Maker</p>
+          </div>
+        </div>
+        <!-- Bottom Image -->
+        <div>
+          <img src="./image/6div 2 image.webp" alt="Left Image" class="img-fluid">
+        </div>
+      </div>
+
+      <!-- Right Side -->
+      <div class="col-md-6 d-flex flex-column">
+        <!-- Top Image -->
+        <div class="mb-4">
+          <img src="./image/6 divimag.webp" alt="Right Image" class="img-fluid rounded shadow"
+            style="height: 400px; width: 900px;">
+        </div>
+        <!-- Bottom Two Text Blocks -->
+        <div class="d-flex flex-column flex-md-row gap-4 bg-light">
+          <div class="flex-fill p-3 rounded shadow-sm">
+            <h3 class="fw-semibold" style="text-align: center; margin-top: 10px; font-size: 60px;">567 +</h3>
+            <p style="text-align: center;">Villages and Cities</p>
+          </div>
+          <div class="flex-fill p-3 rounded shadow-sm " style="background-color: gold;">
+            <h1 class="fw-semibold" style="text-align: center; margin-top: 10px; font-size: 60px;">83%</h1>
+            <p style="text-align: center;">Women Artisans</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- 14 section -->
+  <section class="container my-7 py-5">
+    <div class="text-center">
+      <!-- Heading -->
+      <h2 class="fw-bold mb-3">As Mentioned In</h2>
+
+      <!-- Paragraph -->
+      <p class="text-muted mb-4">
+        Stories that captured our impact and purpose.
+      </p>
+
+      <!-- Anchor Link with Arrow -->
+      <a href="#" class=" fw-semibold link-with-arrow" style="color:#e3a41bad;">
+        Read The Stories<span>&rarr;</span>
+        <div>
+  </section>
+
+  <!-- 15 section -->
+
+  <section class="container my-7 py-5">
+    <div class="text-center">
+      <a href="https://images.dawn.com/"><img src="./image/pro1.webp" alt="" style="width: 130px; height: 100px;"></a>
+      <a href="https://www.forbes.com/"><img src="./image/pro2.webp" alt="" style="width: 130px; height: 100px;"></a>
+      <a href="https://www.thenews.com"><img src="./image/pro3.webp" alt="" style="width: 130px; height: 100px;"></a>
+      <a href="https://propakistani.pk"><img src="./image/pro4.webp" alt="" style="width: 130px; height: 100px;"></a>
+      <a href="https://www.geo.tv"><img src="./image/pro5.webp" alt="" style="width: 130px; height: 100px;"></a>
+      <a href="https://www.24newshd.tv/"><img src="./image/pro6.webp" alt="" style="width: 130px; height: 100px;"></a>
+    </div>
+
+  </section>
+  <!-- 16 section -->
+  <section class="ajrak-section container py-5">
+
+    <!-- 1st Row -->
+    <div id="ajrak-section" class="row align-items-center mb-5">
+
+      <!-- Left Side -->
+      <div class="col-md-3 ajrak-left px-3">
+        <h2 class="section-heading mb-2">BLUE POTTERY</h2>
+        <div class="underline mb-3"></div>
+        <p class="mb-3">Browse through a wide range of blue pottery products handcrafted beautifully by Pakistani
+          artisans.
+        </p>
+        <button class="btn btn-primary">View All</button>
+      </div>
+
+      <!-- Center Slider -->
+      <div class="col-md-9 px-3">
+        <div id="ajrakCarousel1" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+              <div class="row g-2">
+                <div class="col-3"><img src="./image/blue1.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/blue2.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/blue3.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/blue4.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+              <div class="row g-2">
+                <div class="col-3"><img src="./image/blue5.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/blue6.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/blue7.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/blue8.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#ajrakCarousel1" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#ajrakCarousel1" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2nd Row -->
+    <div id="khussa-section" class="row align-items-center mb-5">
+      <div class="col-md-3 ajrak-left px-3">
+        <h2 class="section-heading mb-2">DECORATIVE LAMPS</h2>
+        <div class="underline mb-6"></div>
+        <p class="mb-3">Browse through a wide range of decorative lamps handcrafted by skilful artisans from Pakistan.
+        </p>
+        <button class="btn btn-primary">View All</button>
+      </div>
+      <div class="col-md-9 px-3">
+        <div id="ajrakCarousel2" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+
+            <div class="carousel-item active">
+              <div class="row g-2">
+                <div class="col-3"><img src="./image/dis1.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/dis2.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/dis3.png" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/dis4.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="row g-2">
+                <div class="col-3"><img src="./image/dis5.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/dis6.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/dis7.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+                <div class="col-3"><img src="./image/dis8.jpg" class="img-fluid rounded shadow-sm carousel-img" alt="">
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#ajrakCarousel2" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#ajrakCarousel2" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 17 Section -->
+
+  <section class="container my-7 py-5">
+    <div class="text-center">
+      <!-- Heading -->
+      <h2 class="fw-bold mb-3">Partners in Mission</h2>
+
+      <!-- Paragraph -->
+      <p class="text-muted mb-4">
+        Together, Building a More Creative and Equitable Future.
+      </p>
+
+      <!-- Anchor Link with Arrow -->
+      <a href="#" class=" fw-semibold link-with-arrow" style="color:#e3a41bad;">
+        See the list of our Partners<span>&rarr;</span>
+        <div>
+  </section>
+
+  <!-- 18 section -->
+  <section class="container my-7 py-5">
+    <div class="text-center">
+      <a href="https://fiwc.karandaaz.com."><img src="./image/acco1.webp" alt=""
+          style="width: 130px; height: 100px; margin-right: 20px;"></a>
+      <a href="https://www.gsma.com/"><img src="./image/acco2.webp" alt=""
+          style="width: 130px; height: 100px; margin-right: 20px;"></a>
+      <a href="https://www.youtube.com/"><img src="./image/acco3.webp" alt=""
+          style="width: 130px; height: 100px; margin-right: 20px;"></a>
+      <a href="https://propakistani.pk"><img src="./image/acco4.webp" alt=""
+          style="width: 130px; height: 100px; margin-right: 20px;"></a>
+      <a href="£"><img src="./image/acco5.webp" alt="" style="width: 130px; height: 100px; margin-right: 20px;"></a>
+      <a href="https://digitalx.undp.org/"><img src="./image/acco6.webp" alt=""
+          style="width: 130px; height: 100px; margin-right: 20px;"></a>
+    </div>
+  </section>
+
+  <!-- 19 Section -->
+  <section class="footer-section">
+
+    <!-- Row 1: Logo -->
+    <div class="footer-logo">
+      <img src="./image/logo.png" alt="Logo">
+    </div>
+
+    <!-- Row 2: About Links -->
+    <div class="footer-links">
+      <a href="#">About Vceela</a> •
+      <a href="#">Blogs</a> •
+      <a href="#">Return Policy</a> •
+      <a href="#">Sell Online</a> •
+      <a href="#">Careers</a> •
+      <a href="#">Privacy Policy</a> •
+      <a href="#">Terms</a>
+    </div>
+    <hr>
+    <!-- Row 3: Info Section -->
+    <div class="footer-info-section">
+
+      <div class="footer-info">
+        <h6>Call or WhatsApp</h6>
+        <p class="mb-0">+92 327-823-0746</p>
+      </div>
+
+      <div class="footer-info">
+        <h6>Email</h6>
+        <p class="mb-0">studentaptech753@gmail.com</p>
+      </div>
+
+      <div class="footer-info">
+        <h6>Business Email</h6>
+        <p class="mb-0">Studentaptect654@gmail.com</p>
+      </div>
+
+      <div class="footer-info">
+        <h6>Follow Us</h6>
+        <div class="social-icons">
+          <a href="https://www.instagram.com"><i class="bi bi-facebook"></i></a>
+          <i class="bi bi-instagram"></i>
+          <i class="bi bi-twitter"></i>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <h6>Payment Options</h6>
+        <div class="payment-icons">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+          <img src="./image/paypal.png" alt="PayPal" style="height: 30px; width: 30px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <p class="mb-0">
+      © 2025 Vceela. All rights reserved. | Contact us at
+      <a href="mailto:student753@gmail.com">student753@gmail.com</a>
+    </p>
+  </footer>
+  
+ <script>
+    let cart = [];
+
+    function formatPrice(price) {
+        return `₹${Number(price).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+    }
+
+    function updateCartCount() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        
+        const cartBadge = document.getElementById('cart-badge');
+        if (cartBadge) {
+            cartBadge.textContent = totalItems;
+            if (totalItems > 0) {
+                 cartBadge.classList.remove('d-none');
+            } else {
+                 cartBadge.classList.add('d-none');
+            }
+        }
+        
+        const checkoutBtn = document.getElementById('checkout-btn');
+        if (totalItems > 0) {
+            checkoutBtn.classList.remove('disabled');
+            checkoutBtn.removeAttribute('disabled');
+        } else {
+            checkoutBtn.classList.add('disabled');
+            checkoutBtn.setAttribute('disabled', 'true');
+        }
+    }
+
+    function calculateTotal() {
+        return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    }
+
+    function updateCheckoutSummary(subtotal) {
+        const shipping = subtotal > 0 ? 150 : 0;
+        const finalTotal = subtotal + shipping;
+
+        document.getElementById('summarySubtotal').textContent = formatPrice(subtotal);
+        document.getElementById('summaryShipping').textContent = formatPrice(shipping);
+        document.getElementById('summaryGrandTotal').textContent = formatPrice(finalTotal);
+        
+        const placeOrderTotalElement = document.getElementById('placeOrderTotal');
+        if(placeOrderTotalElement) {
+             placeOrderTotalElement.textContent = formatPrice(finalTotal);
+        }
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        const totalElement = document.getElementById('cart-total');
+        container.innerHTML = '';
+        
+        const grandTotal = calculateTotal();
+
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">Your cart is empty. Add some masterpieces!</td>
+                </tr>
+            `;
+            totalElement.textContent = formatPrice(0);
+            updateCheckoutSummary(0); 
+            updateCartCount();
+            return;
+        }
+
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>
+                    <img src="${item.img}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px; margin-right: 10px;">
+                    ${item.name}
+                </td>
+                <td>${formatPrice(item.price)}</td>
+                <td>
+                    <input type="number" class="form-control form-control-sm" value="${item.quantity}" min="1" style="width: 70px;" 
+                        onchange="updateQuantity(${item.id}, this.value)">
+                </td>
+                <td>${formatPrice(itemTotal)}</td>
+                <td>
+                    <button class="btn btn-danger btn-sm" onclick="removeItem(${item.id})">
+                        <i class="bi bi-trash"></i> Remove
+                    </button>
+                </td>
+            `;
+            container.appendChild(row);
+        });
+
+        totalElement.textContent = formatPrice(grandTotal);
+        updateCheckoutSummary(grandTotal);
+        updateCartCount();
+    }
+    
+    function addToCart(productData) {
+        const existingItem = cart.find(item => item.id === productData.id);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({ 
+                id: productData.id, 
+                name: productData.name, 
+                price: productData.price, 
+                img: productData.img,
+                quantity: 1 
+            });
+        }
+        updateCartCount();
+    }
+
+    function updateQuantity(id, newQuantity) {
+        const item = cart.find(item => item.id === id);
+        if (item) {
+            let qty = parseInt(newQuantity);
+            if (isNaN(qty) || qty < 1) {
+                qty = 1;
+            }
+            item.quantity = qty;
+            
+            if (item.quantity <= 0) {
+                removeItem(id);
+            } else {
+                renderCart();
+            }
+        }
+    }
+    
+    function removeItem(id) {
+        cart = cart.filter(item => item.id !== id);
+        updateCartCount();
+        renderCart();
+    }
+
+    function validateFullName() {
+        const fullNameInput = document.getElementById('fullName');
+        const feedbackElement = document.getElementById('fullNameFeedback');
+        const validFeedbackElement = document.getElementById('fullNameValidFeedback');
+        const nameValue = fullNameInput.value.trim();
+        
+        if (nameValue === "") {
+            fullNameInput.classList.remove('is-valid');
+            fullNameInput.classList.add('is-invalid');
+            feedbackElement.textContent = 'Please enter your name.';
+            validFeedbackElement.style.display = 'none';
+            return false;
+        }
+
+        const onlyNumbersRegex = /^\s*\d+\s*$/;
+        
+        if (onlyNumbersRegex.test(nameValue)) {
+            fullNameInput.classList.remove('is-valid');
+            fullNameInput.classList.add('is-invalid');
+            feedbackElement.textContent = 'Name cannot be only numbers.';
+            validFeedbackElement.style.display = 'none';
+            return false;
+        }
+
+        fullNameInput.classList.remove('is-invalid');
+        fullNameInput.classList.add('is-valid');
+        validFeedbackElement.style.display = 'block';
+        return true;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', (event) => {
+                const card = event.target.closest('.card');
+                if (card) {
+                    const productData = {
+                        id: parseInt(card.dataset.id),
+                        name: card.dataset.name,
+                        price: parseInt(card.dataset.price),
+                        img: card.dataset.img
+                    };
+                    addToCart(productData);
+                }
+            });
+        });
+
+        const cartModal = document.getElementById('cartModal');
+        cartModal.addEventListener('show.bs.modal', renderCart);
+
+        const checkoutModal = document.getElementById('checkoutModal');
+        checkoutModal.addEventListener('show.bs.modal', () => {
+            updateCheckoutSummary(calculateTotal());
+        });
+
+        const fullNameInput = document.getElementById('fullName');
+        if (fullNameInput) {
+            fullNameInput.addEventListener('input', validateFullName);
+        }
+
+        const paymentForm = document.getElementById('paymentForm');
+        paymentForm.addEventListener('submit', function (event) {
+            const isFullNameValid = validateFullName();
+            const isFormValid = this.checkValidity();
+            
+            if (!isFullNameValid || !isFormValid) {
+                event.preventDefault(); 
+                event.stopPropagation();
+            }
+            this.classList.add('was-validated'); 
+        }, false);
+        
+        updateCartCount();
+    });
+</script>
+</body>
+
+</html>

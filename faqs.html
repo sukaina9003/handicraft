@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<style>
+    /* navbar */
+
+   .navbar {
+    font-weight: 500;
+    padding: 0.8rem 1rem;
+}
+
+.cart-icon-parent {
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    padding: 3px 8px;
+    border-radius: 50%;
+    background-color: red;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    z-index: 100;
+}
+
+    /* 19 Section */
+    .seller-section {
+        background: #f4f4f4;
+        border-radius: 12px;
+        padding: 15px;
+        margin-top: 25px;
+        transition: all 0.3s ease;
+    }
+
+    .seller-section:hover {
+        background: #e9ecef;
+    }
+
+    .seller-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .seller-info img {
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        border: 2px solid #ddd;
+        object-fit: cover;
+    }
+
+    .seller-name {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .seller-name i {
+        color: #333;
+    }
+
+    .bi-star-fill {
+        color: #ccc;
+        cursor: pointer;
+        transition: color 0.3s;
+    }
+
+    .bi-star-fill.active {
+        color: gold;
+    }
+
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .social-icons i {
+        font-size: 20px;
+        color: #555;
+        cursor: pointer;
+        transition: color 0.3s;
+    }
+
+    .social-icons i:hover {
+        color: #007bff;
+    }
+
+    @media (max-width: 992px) {
+        .product-row {
+            flex-direction: column;
+        }
+    }
+
+    .footer-section {
+        background-color: #f8f9fa;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    /* logo */
+    .footer-logo img {
+        width: 200px;
+        margin-bottom: 20px;
+    }
+
+    /* about links */
+    .footer-links {
+        font-size: 15px;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    .footer-links a {
+        color: #555;
+        text-decoration: none;
+        margin: 0 8px;
+    }
+
+    .footer-links a:hover {
+        color: #000;
+        text-decoration: underline;
+    }
+
+    /* info flex section */
+    .footer-info-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 40px;
+    }
+
+    .footer-info {
+        min-width: 180px;
+    }
+
+    .footer-info h6 {
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .social-icons i {
+        font-size: 22px;
+        margin: 0 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .social-icons i:hover {
+        color: #007bff;
+    }
+
+    .payment-icons img {
+        width: 45px;
+        margin: 0 5px;
+    }
+
+    footer {
+        background-color: #abaeb0;
+        padding: 10px 0;
+        text-align: center;
+        font-size: 14px;
+        color: #555;
+        border-top: 1px solid #ddd;
+    }
+
+    footer a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="#">
+            <img src="./image/logo.png" alt="Logo" style="width: 70px; height: 70px; object-fit: contain;">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active px-3" href="Index.html"
+                        style="color: white; background-color: #FFC107; border-radius: 50px; font-weight: 600;">
+                        Home
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-dark px-3" href="#" id="navbarDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        About Us
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="Iron.html">Iron Handicrafts</a></li>
+                        <li><a class="dropdown-item" href="glass.html">Glass Handicrafts</a></li>
+                        <li><a class="dropdown-item" href="brass.html">Brass Handicrafts</a></li>
+                        <li><a class="dropdown-item" href="candle.html">Candle Accessories</a></li>
+                        <li><a class="dropdown-item" href="additional.html">Additional Products</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-dark px-3" href="#" id="galleryDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Gallery
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="galleryDropdown">
+                        <li><a class="dropdown-item" href="gellery.html">GALLERY</a></li>
+                        <li><a class="dropdown-item" href="wood.html">Wood Handicrafts</a></li>
+                        <li><a class="dropdown-item" href="Aluminium.html">Aluminium Handicrafts</a></li>
+                        <li><a class="dropdown-item" href="handicraft-decor.html">Handicraft Decorative</a></li>
+                        <li><a class="dropdown-item" href="tableware.html">Table Wares</a></li>
+                        
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark px-3" href="product.html">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark px-3" href="faqs.html">FAQs</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-3">
+                <a href="#" class="cart-icon-parent" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-cart3" style="color: #5D2C7B; font-size: 1.5rem;"></i>
+                    <span class="cart-badge bg-danger" id="cart-badge">0</span>
+                </a>
+              <a href="contact us.html"> <button class="btn btn-outline-danger px-4" style="border-radius: 30px;">Contact Us</button></a>
+                    <a href="Index.html"><button class="btn btn-dark px-4">login</button></a>
+            </div>
+        </div>
+    </div>
+</nav>
+<div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header text-white" style="background-color: #5D2C7B;">
+                <h5 class="modal-title fw-bold" id="cartModalLabel">Your Shopping Cart</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr class="table-light">
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-items-container">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-between">
+                <h5>Total: <span class="fw-bold text-success" id="cart-total">$0.00</span></h5>
+                <button class="btn btn-primary px-4" style="background-color: #5D2C7B; border-color: #5D2C7B;"
+                    data-bs-target="#checkoutModal" data-bs-toggle="modal" data-bs-dismiss="modal"
+                    id="checkout-btn">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+    <section id="handycraft-faq" aria-labelledby="faq-heading"
+        style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial; max-width:900px;margin:2rem auto;padding:1rem; padding-top: 100px;">
+        <h1>HandyCraft Frequently Asked Questions</h1>
+        Below are some common questions with their straightforward answers. If you need further assistance, please  <a href="contact us.html">contact us.</a>
+
+        <div class="faq-list" style="display:flex;flex-direction:column;gap:0.6rem;">
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    1. Are your products handmade or machine-made?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    All products are handmade. Each product description includes the materials used and the making process.
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    2. Is it possible to place a custom order?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    Yes — we accept custom colors, sizes, and designs. Please send your request via the contact form or email us. Processing time for custom orders may take a bit longer.
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    3. How long does shipping (delivery) take?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    Local shipping usually takes 3–7 business days. Custom or out-of-stock items may take 7–15 business days. The exact delivery time will be mentioned on the product page.
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    4. Do you offer international shipping?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    Yes, we offer international shipping to selected countries. Shipping charges and delivery times may vary depending on the destination. You can view available options during checkout.
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    5. What is your return and exchange policy?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    If the product is damaged or incorrect, we accept returns/exchanges within 7 days (terms apply). Custom-made items are usually non-returnable — this will be mentioned on the product page.
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    6. What payment methods do you accept?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    We accept online payments (credit/debit cards), bank transfers, and cash-on-delivery (COD) where available. The available options will be shown during checkout.
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    7. How should I take care of the products?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    Each product comes with care instructions — for example, gentle cleaning, avoiding direct sunlight, and specific fabric handling. Please check the “Care” section on the product page.
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    8. Do you provide wholesale or bulk orders?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    Yes — we offer discounts and separate processing times for bulk or wholesale orders. Please fill out the inquiry form on our contact page for wholesale requests.
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    9. Is gift wrapping or a personalized note available?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    Gift wrapping and small personalized notes are available for selected products. Check the “Gift” option during checkout.
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    10. How can I track my order?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    After shipping confirmation, a tracking number will be sent to your email or WhatsApp. You can also track your order from your account page.
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    11. Where can I find material and safety information?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    Each product page includes details about materials, dimensions, and safety information (especially for items like children’s toys).
+                </div>
+            </details>
+        
+            <details>
+                <summary style="cursor:pointer;padding:0.8rem;background:#f5f5f7;border-radius:8px;">
+                    12. How can I contact support?
+                </summary>
+                <div style="padding:0.8rem;border:1px solid #eee;border-top:none;background:#fff;">
+                    Our contact page includes a form, email address, and phone number. For urgent help, please use our WhatsApp number — available during business hours.
+                </div>
+            </details>
+        </div>
+        
+            </details>
+        </div>
+    </section>
+
+    <section class="footer-section">
+
+        <!-- Row 1: Logo -->
+        <div class="footer-logo">
+            <img src="./image/logo.png" alt="Logo">
+        </div>
+
+        <!-- Row 2: About Links -->
+        <div class="footer-links">
+            <a href="#">About Vceela</a> •
+            <a href="#">Blogs</a> •
+            <a href="#">Return Policy</a> •
+            <a href="#">Sell Online</a> •
+            <a href="#">Careers</a> •
+            <a href="#">Privacy Policy</a> •
+            <a href="#">Terms</a>
+        </div>
+        <hr>
+        <!-- Row 3: Info Section -->
+        <div class="footer-info-section">
+
+            <div class="footer-info">
+                <h6>Call or WhatsApp</h6>
+                <p class="mb-0">+92 333-469-0403</p>
+            </div>
+
+            <div class="footer-info">
+                <h6>Email</h6>
+                <p class="mb-0">student753@gmail.com</p>
+            </div>
+
+            <div class="footer-info">
+                <h6>Business Email</h6>
+                <p class="mb-0">Stuusman654@gmail.com</p>
+            </div>
+
+            <div class="footer-info">
+                <h6>Follow Us</h6>
+                <div class="social-icons">
+                    <i class="bi bi-facebook"></i>
+                    <i class="bi bi-instagram"></i>
+                    <i class="bi bi-twitter"></i>
+                </div>
+            </div>
+
+            <div class="footer-info">
+                <h6>Payment Options</h6>
+                <div class="payment-icons">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+                    <img src="./image/paypal.png" alt="PayPal" style="height: 30px; width: 30px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <p class="mb-0">
+            © 2025 Vceela. All rights reserved. | Contact us at
+            <a href="mailto:student753@gmail.com">student753@gmail.com</a>
+        </p>
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let cart = [];
+
+    function formatPrice(price) {
+        const formatted = parseFloat(price).toFixed(2);
+        return `$${formatted}`;
+    }
+
+    function updateCartCount() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const cartBadge = document.getElementById('cart-badge');
+        if (cartBadge) {
+             cartBadge.textContent = totalItems;
+        }
+
+        const checkoutBtnCart = document.getElementById('checkout-btn');
+        if (checkoutBtnCart) {
+            checkoutBtnCart.disabled = totalItems === 0;
+        }
+    }
+
+    function updateCheckoutSummary() {
+        const summarySubtotal = document.getElementById('summarySubtotal');
+        const summaryShipping = document.getElementById('summaryShipping');
+        const summaryGrandTotal = document.getElementById('summaryGrandTotal');
+        const placeOrderTotal = document.getElementById('placeOrderTotal');
+
+        if (!summarySubtotal) return;
+
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const shippingFee = total > 0 ? 25.00 : 0.00;
+        const grandTotal = total + shippingFee;
+
+        summarySubtotal.textContent = formatPrice(total);
+        summaryShipping.textContent = total > 0 ? formatPrice(shippingFee) : "N/A";
+        summaryGrandTotal.textContent = formatPrice(grandTotal);
+        if (placeOrderTotal) {
+            placeOrderTotal.textContent = formatPrice(grandTotal);
+        }
+    }
+    
+    function addToCart(id, name, price, img) {
+        const existingItem = cart.find(item => item.id === id);
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({ id: id, name: name, price: price, img: img, quantity: 1 });
+        }
+
+        updateCartCount();
+        renderCart();
+    }
+
+    function updateQuantity(id, newQuantity) {
+        const item = cart.find(i => i.id === id); 
+        let quantity = parseInt(newQuantity, 10);
+
+        if (item) {
+            if (quantity < 1 || isNaN(quantity)) {
+                cart = cart.filter(i => i.id !== id);
+            } else {
+                item.quantity = quantity;
+            }
+        }
+
+        updateCartCount();
+        renderCart();
+        updateCheckoutSummary();
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(item => item.id !== id);
+        updateCartCount();
+        renderCart();
+        updateCheckoutSummary();
+    }
+
+    function updateRangeValues() {
+        const minRange = document.getElementById('minRange');
+        const maxRange = document.getElementById('maxRange');
+        const minValueSpan = document.getElementById('minValue');
+        const maxValueSpan = document.getElementById('maxValue');
+
+        minValueSpan.textContent = minRange.value;
+        maxValueSpan.textContent = maxRange.value;
+    }
+    
+    function toggleProductView() {
+        const container = document.getElementById('productContainer');
+        container.classList.toggle('list-view');
+        
+        const button = document.getElementById('toggleView');
+        if (container.classList.contains('list-view')) {
+            button.textContent = 'Grid View';
+        } else {
+            button.textContent = 'List View';
+        }
+        renderCart(); 
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        const totalElement = document.getElementById('cart-total');
+
+        if (!container || !totalElement) return;
+
+        container.innerHTML = '';
+
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">Your cart is empty. Add some masterpieces!</td>
+                </tr>
+            `;
+            totalElement.textContent = formatPrice(0);
+            updateCartCount();
+            updateCheckoutSummary();
+            return;
+        }
+
+        let grandTotal = 0;
+
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            grandTotal += itemTotal;
+
+            const row = document.createElement('tr');
+            row.setAttribute('data-item-id', item.id); 
+            row.innerHTML = `
+                <td>
+                    <img src="${item.img}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px; margin-right: 10px;">
+                    ${item.name}
+                </td>
+                <td>${formatPrice(item.price)}</td>
+                <td>
+                    <input type="number" class="form-control form-control-sm" value="${item.quantity}" min="1" style="width: 70px;"
+                           onchange="updateQuantity('${item.id}', this.value)">
+                </td>
+                <td>${formatPrice(itemTotal)}</td>
+                <td>
+                    <button class="btn btn-sm btn-danger remove-from-cart" data-item-id="${item.id}">Remove</button>
+                </td>
+            `;
+            container.appendChild(row);
+        });
+
+        totalElement.textContent = formatPrice(grandTotal);
+        updateCartCount();
+        updateCheckoutSummary();
+        
+        document.querySelectorAll('#cart-items-container .remove-from-cart').forEach(button => {
+            button.onclick = function() {
+                const id = this.dataset.itemId;
+                removeFromCart(id);
+            };
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.card');
+                const id = card.dataset.id;
+                const name = card.dataset.name;
+                const priceText = card.dataset.price;
+                const img = card.dataset.img;
+                
+                const price = parseFloat(priceText);
+
+                addToCart(id, name, price, img);
+            });
+        });
+        
+        document.getElementById('minRange').addEventListener('input', updateRangeValues);
+        document.getElementById('maxRange').addEventListener('input', updateRangeValues);
+
+        document.getElementById('toggleView').addEventListener('click', toggleProductView);
+        
+        updateCartCount();
+        renderCart();
+
+        const paymentForm = document.getElementById('paymentForm');
+        const fullNameInput = document.getElementById('fullName');
+        const fullNameFeedback = document.getElementById('fullNameFeedback');
+        const fullNameValidFeedback = document.getElementById('fullNameValidFeedback');
+
+        if (paymentForm && fullNameInput) {
+            paymentForm.addEventListener('submit', function (event) {
+                let isFormValid = true;
+                
+                if (!this.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    isFormValid = false;
+                }
+
+                const fullNameValue = fullNameInput.value.trim();
+                const isOnlyNumeric = /^\d+$/.test(fullNameValue);
+                const isOnlySpaces = /^\s*$/.test(fullNameValue);
+
+                if (fullNameValue === '' || isOnlySpaces) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    fullNameInput.classList.add('is-invalid');
+                    fullNameInput.classList.remove('is-valid');
+                    fullNameFeedback.textContent = 'Please enter your name.';
+                    fullNameValidFeedback.style.display = 'none';
+                    isFormValid = false;
+                } else if (isOnlyNumeric) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    fullNameInput.classList.add('is-invalid');
+                    fullNameInput.classList.remove('is-valid');
+                    fullNameFeedback.textContent = 'Name cannot be only numbers. Please enter a valid name.';
+                    fullNameValidFeedback.style.display = 'none';
+                    isFormValid = false;
+                } else {
+                    fullNameInput.classList.remove('is-invalid');
+                    fullNameInput.classList.add('is-valid');
+                    fullNameValidFeedback.style.display = 'block';
+                }
+                
+                if (isFormValid && this.checkValidity()) {
+                    event.preventDefault(); 
+                    alert("Order Simulated Successfully! Total: " + document.getElementById('summaryGrandTotal').textContent);
+                    
+                    const cartModal = bootstrap.Modal.getInstance(document.getElementById('cartModal')) || new bootstrap.Modal(document.getElementById('cartModal'));
+                    const checkoutModal = bootstrap.Modal.getInstance(document.getElementById('checkoutModal')) || new bootstrap.Modal(document.getElementById('checkoutModal'));
+                    cartModal.hide();
+                    checkoutModal.hide();
+                    
+                    cart = [];
+                    updateCartCount();
+                    renderCart();
+                    
+                    this.classList.remove('was-validated'); 
+                    this.reset();
+                    fullNameInput.classList.remove('is-invalid', 'is-valid');
+                    fullNameValidFeedback.style.display = 'none';
+                }
+
+                this.classList.add('was-validated');
+            }, false);
+
+            fullNameInput.addEventListener('input', function() {
+                const fullNameValue = this.value.trim();
+                const isOnlyNumeric = /^\d+$/.test(fullNameValue);
+                const isOnlySpaces = /^\s*$/.test(fullNameValue);
+
+                this.setCustomValidity(''); 
+
+                if (fullNameValue === '' || isOnlySpaces) {
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
+                    fullNameFeedback.textContent = 'Please enter your name.';
+                    fullNameValidFeedback.style.display = 'none';
+                } else if (isOnlyNumeric) {
+                    this.setCustomValidity('Invalid name format'); 
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
+                    fullNameFeedback.textContent = 'Name cannot be only numbers. Please enter a valid name.';
+                    fullNameValidFeedback.style.display = 'none';
+                } else {
+                    this.setCustomValidity(''); 
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                    fullNameValidFeedback.style.display = 'block';
+                }
+            });
+        }
+    });
+
+</script>
+</body>
+</html>

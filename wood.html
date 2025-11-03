@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Layout with Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 100px;
+            font-family: sans-serif;
+        }
+
+        .navbar {
+            font-weight: 500;
+            padding: 0.8rem 1rem;
+        }
+
+        .cart-icon-parent {
+            position: relative;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            padding: 3px 8px;
+            border-radius: 50%;
+            background-color: red;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            z-index: 100;
+        }
+
+        .sticky-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            z-index: 10;
+        }
+
+        .range-values {
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .price {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #d4a017;
+        }
+
+        .list-view .col-md-3 {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        .list-view .card {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .list-view .card img {
+            width: 200px;
+            height: auto;
+        }
+
+        .list-view .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left !important;
+            align-items: flex-start;
+        }
+
+.footer-section {
+  background-color: #f8f9fa;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.footer-logo img {
+  width: 200px;
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.footer-links a {
+  color: #555;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+.footer-links a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+.footer-info-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.footer-info {
+  min-width: 180px;
+}
+
+.footer-info h6 {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.footer-info .social-icons i {
+  font-size: 22px;
+  margin: 0 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.footer-info .social-icons i:hover {
+  color: #007bff;
+}
+
+.footer-info .payment-icons img {
+  width: 45px;
+  margin: 0 5px;
+}
+
+footer {
+  background-color: #abaeb0;
+  padding: 10px 0;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  border-top: 1px solid #ddd;
+}
+
+footer a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#">
+                <img src="./image/logo.png" alt="Logo" style="width: 70px; height: 70px; object-fit: contain;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active px-3" href="Index.html"
+                            style="color: white; background-color: #FFC107; border-radius: 50px; font-weight: 600;">
+                            Home
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-dark px-3" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            About Us
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="Iron.html">Iron Handicrafts</a></li>
+                            <li><a class="dropdown-item" href="glass.html">Glass Handicrafts</a></li>
+                            <li><a class="dropdown-item" href="brass.html">Brass Handicrafts</a></li>
+                            <li><a class="dropdown-item" href="candle.html">Candle Accessories</a></li>
+                            <li><a class="dropdown-item" href="additional.html">Additional Products</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-dark px-3" href="#" id="galleryDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Gallery
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="galleryDropdown">
+                            <li><a class="dropdown-item" href="gellery.html">GALLERY</a></li>
+                            <li><a class="dropdown-item" href="wood.html">Wood Handicrafts</a></li>
+                            <li><a class="dropdown-item" href="Aluminium.html">Aluminium Handicrafts</a></li>
+                            <li><a class="dropdown-item" href="handicraft-decor.html">Handicraft Decorative</a></li>
+                            <li><a class="dropdown-item" href="tableware.html">Table Wares</a></li>
+                            
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark px-3" href="product.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark px-3" href="faqs.html">FAQs</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="cart-icon-parent" data-bs-toggle="modal" data-bs-target="#cartModal">
+                        <i class="bi bi-cart3" style="color: #5D2C7B; font-size: 1.5rem;"></i>
+                        <span class="cart-badge bg-danger" id="cart-badge">0</span>
+                    </a>
+                   <a href="contact us.html"> <button class="btn btn-outline-danger px-4" style="border-radius: 30px;">Contact Us</button></a>
+                    <button class="btn btn-dark px-4">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #5D2C7B;">
+                    <h5 class="modal-title fw-bold" id="cartModalLabel">Your Shopping Cart</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr class="table-light">
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-items-container">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between">
+                    <h5>Total: <span class="fw-bold text-success" id="cart-total">$0.00</span></h5>
+                    <button class="btn btn-primary px-4" style="background-color: #5D2C7B; border-color: #5D2C7B;"
+                        data-bs-target="#checkoutModal" data-bs-toggle="modal" data-bs-dismiss="modal"
+                        id="checkout-btn">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #5D2C7B;">
+                    <h5 class="modal-title fw-bold" id="checkoutModalLabel">Finalize Your Order</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="mb-3">Shipping & Payment</h6>
+                    <form id="paymentForm" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="Enter your full name"
+                                required>
+                            <div class="invalid-feedback">
+                                **This field is required!** Please enter your name.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="shippingAddress" class="form-label">Shipping Address</label>
+                            <textarea class="form-control" id="shippingAddress" rows="2"
+                                placeholder="Enter your complete shipping address" required></textarea>
+                            <div class="invalid-feedback">
+                                **This field is required!** Please enter your complete address.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="paymentMethod" class="form-label">Payment Method</label>
+                            <select class="form-select" id="paymentMethod" required>
+                                <option value="" disabled selected>--- Select Payment Option ---</option>
+                                <option>Credit/Debit Card</option>
+                                <option>UPI/Net Banking</option>
+                                <option>Cash on Delivery</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                **This field is required!** Please select a payment method.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cardNumber" class="form-label">Card Number (Simulated)</label>
+                            <input type="text" class="form-control" id="cardNumber" value="**** **** **** 4242"
+                                disabled>
+                        </div>
+                    </form>
+
+                    <div class="card bg-light mt-4">
+                        <div class="card-body">
+                            <h6 class="card-title mb-3">Order Summary</h6>
+                            <p class="d-flex justify-content-between"><span>Subtotal (1 Items):</span> <span
+                                    id="summarySubtotal">--</span></p>
+                            <p class="d-flex justify-content-between"><span>Shipping:</span> <span
+                                    id="summaryShipping">--</span></p>
+                            <hr>
+                            <p class="d-flex justify-content-between fs-5 fw-bold text-danger"><span>Grand Total:</span>
+                                <span id="summaryGrandTotal">--</span></p>
+                        </div>
+                    </div>
+                    <p class="text-muted mt-2" style="font-size: 0.8em;">Clicking "Place Order" will complete the
+                        simulated transaction.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="placeOrderBtn"
+                        style="background-color: #28a745; border-color: #28a745;" form="paymentForm">Place Order (<span
+                            id="placeOrderTotal">--</span>)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<section class="container my-5">
+    <div class="row">
+
+        <div class="col-md-3 sticky-sidebar">
+            <div class="p-3 border rounded bg-light">
+                <h5 class="mb-3">Filter by Price</h5>
+                <input type="range" class="form-range" id="minRange" min="0" max="1000" step="50" value="100">
+                <input type="range" class="form-range" id="maxRange" min="0" max="1000" step="50" value="700">
+                <p class="range-values">Min: $<span id="minValue">100</span> - Max: $<span id="maxValue">700</span>
+                </p>
+                <hr>
+                <h6 class="mt-3">Categories</h6>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="cat1" checked>
+                    <label class="form-check-label" for="cat1">Aluminium Art</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="cat2">
+                    <label class="form-check-label" for="cat2">Wood Carvings</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <p class="mb-1">
+                <a href="#">Home</a> / <a href="#">Products</a> / Aluminium
+            </p>
+
+            <h3 class="mb-3">Wood & Home Decor Collection</h3>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <input type="text" class="form-control w-50" placeholder="Search products...">
+                <select class="form-select w-25 mx-3">
+                    <option selected>Sort by Featured</option>
+                    <option value="1">Price: Low to High</option>
+                    <option value="2">Price: High to Low</option>
+                    <option value="3">Newest</option>
+                </select>
+                <button id="toggleView" class="btn btn-outline-secondary">Toggle View</button>
+            </div>
+
+            <div id="productContainer" class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="1" data-name="wood spoon" data-price="14.00"
+                        data-img="./image/Wooden Furniture1.jpg">
+                        <img src="./image/Wooden Furniture1.jpg" class="card-img-top" alt="tall glass vase">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">wood spoon</h5>
+                            </a>
+                            <p class="price">$14.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="1">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="2" data-name="wood basket" data-price="32.00"
+                        data-img="./image/Wooden Furniture2.jpg">
+                        <img src="./image/Wooden Furniture2.jpg" class="card-img-top" alt="short glass vase">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">wood basket</h5>
+                            </a>
+                            <p class="price">$32.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="2">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="3" data-name="carved panel" data-price="68.00"
+                        data-img="./image/Wooden Furniture3.jpg">
+                        <img src="./image/Wooden Furniture3.jpg" class="card-img-top" alt="elegant glass bowl">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">carved panel</h5>
+                            </a>
+                            <p class="price">$68.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="3">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="4" data-name="mini chair" data-price="49.00"
+                        data-img="./image/Wooden Furniture4.jpg">
+                        <img src="./image/Wooden Furniture4.jpg" class="card-img-top" alt="stemmed glass candle">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">mini chair</h5>
+                            </a>
+                            <p class="price">$49.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="4">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="5" data-name="toy puzzle" data-price="11.50"
+                        data-img="./image/Wooden Toys1.jpg">
+                        <img src="./image/Wooden Toys1.jpg" class="card-img-top" alt="metal fruit bowl">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">toy puzzle</h5>
+                            </a>
+                            <p class="price">$11.50</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="5">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="6" data-name="wood train" data-price="15.50"
+                        data-img="./image/Wooden Toys2.jpg">
+                        <img src="./image/Wooden Toys2.jpg" class="card-img-top" alt="decorative metal bowl">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">wood train</h5>
+                            </a>
+                            <p class="price">$15.50</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="6">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="7" data-name="toy blocks" data-price="9.50"
+                        data-img="./image/Wooden Toys3.jpg">
+                        <img src="./image/Wooden Toys3.jpg" class="card-img-top" alt="round metal tray">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">toy blocks</h5>
+                            </a>
+                            <p class="price">$9.50</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="7">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="8" data-name="toy bench" data-price="44.00"
+                        data-img="./image/Wooden Toys4.jpg">
+                        <img src="./image/Wooden Toys4.jpg" class="card-img-top" alt="antique metal pitcher">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">toy bench</h5>
+                            </a>
+                            <p class="price">$44.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="8">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="9" data-name="inlaid tray" data-price="45.00"
+                        data-img="./image/Inlaid Wood1.jpg">
+                        <img src="./image/Inlaid Wood1.jpg" class="card-img-top" alt="marble photo frame">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">inlaid tray</h5>
+                            </a>
+                            <p class="price">$45.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="9">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="10" data-name="inlaid box" data-price="30.00"
+                        data-img="./image/Inlaid Wood2.jpg">
+                        <img src="./image/Inlaid Wood2.jpg" class="card-img-top" alt="decorative horse statue">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">inlaid box</h5>
+                            </a>
+                            <p class="price">$30.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="10">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="11" data-name="inlaid coaster" data-price="18.00"
+                        data-img="./image/Inlaid Wood3.jpg">
+                        <img src="./image/Inlaid Wood3.jpg" class="card-img-top" alt="modern metal vase">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">inlaid coaster</h5>
+                            </a>
+                            <p class="price">$18.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="11">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="12" data-name="inlaid chest" data-price="89.00"
+                        data-img="./image/Inlaid Wood4.jpg">
+                        <img src="./image/Inlaid Wood4.jpg" class="card-img-top" alt="ceramic planter">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">inlaid chest</h5>
+                            </a>
+                            <p class="price">$89.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="12">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="13" data-name="wine box" data-price="59.00"
+                        data-img="./image/Lacquered Wood1.jpg">
+                        <img src="./image/Lacquered Wood1.jpg" class="card-img-top" alt="glass jewelry box">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">wine box</h5>
+                            </a>
+                            <p class="price">$59.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="13">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="14" data-name="lq bowl" data-price="39.50"
+                        data-img="./image/Lacquered Wood2.jpg">
+                        <img src="./image/Lacquered Wood2.jpg" class="card-img-top" alt="geometric glass box">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">lq bowl</h5>
+                            </a>
+                            <p class="price">$39.50</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="14">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="15" data-name="lq vase" data-price="72.00"
+                        data-img="./image/Lacquered Wood3.jpg">
+                        <img src="./image/Lacquered Wood3.jpg" class="card-img-top" alt="ornate glass mirror">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">lq vase</h5>
+                            </a>
+                            <p class="price">$72.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="15">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm" data-id="16" data-name="lq art" data-price="85.00"
+                        data-img="./image/Lacquered Wood4.jpg">
+                        <img src="./image/Lacquered Wood4.jpg" class="card-img-top" alt="small round mirror">
+                        <div class="card-body">
+                            <a href="wood-intro.html" style="text-decoration: none;">
+                                <h5 class="card-title">lq art</h5>
+                            </a>
+                            <p class="price">$85.00</p>
+                            <button class="btn btn-sm btn-dark add-to-cart-btn" data-id="16">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="footer-section">
+    <div class="footer-logo">
+      <img src="./image/logo.png" alt="Logo">
+    </div>
+    <div class="footer-links">
+      <a href="#">About Vceela</a> • 
+      <a href="#">Blogs</a> • 
+      <a href="#">Return Policy</a> • 
+      <a href="#">Sell Online</a> • 
+      <a href="#">Careers</a> • 
+      <a href="#">Privacy Policy</a> • 
+      <a href="#">Terms</a>
+    </div>
+    <hr>
+    <div class="footer-info-section">
+      <div class="footer-info">
+        <h6>Call or WhatsApp</h6>
+        <p class="mb-0">+92 333-469-0403</p>
+      </div>
+      <div class="footer-info">
+        <h6>Email</h6>
+        <p class="mb-0">student753@gmail.com</p>
+      </div>
+      <div class="footer-info">
+        <h6>Business Email</h6>
+        <p class="mb-0">Stuusman654@gmail.com</p>
+      </div>
+      <div class="footer-info">
+        <h6>Follow Us</h6>
+        <div class="social-icons">
+          <i class="bi bi-facebook"></i>
+          <i class="bi bi-instagram"></i>
+          <i class="bi bi-twitter-x"></i>
+        </div>
+      </div>
+      <div class="footer-info">
+        <h6>Payment Options</h6>
+        <div class="payment-icons">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+          <img src="./image/paypal.png" alt="PayPal" style="height: 30px; width: 30px;">
+        </div>
+      </div>
+    </div>
+</section>
+
+<footer>
+  <p class="mb-0">
+    © 2025 Vceela. All rights reserved. | Contact us at 
+    <a href="mailto:student753@gmail.com">student753@gmail.com</a>
+  </p>
+</footer>
+
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let cart = [];
+
+    function formatPrice(price) {
+        const formatted = parseFloat(price).toFixed(2);
+        return `$${formatted}`;
+    }
+
+    function updateCartCount() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const cartBadge = document.getElementById('cart-badge');
+        if (cartBadge) {
+             cartBadge.textContent = totalItems;
+        }
+
+        const checkoutBtnCart = document.getElementById('checkout-btn');
+        if (checkoutBtnCart) {
+            checkoutBtnCart.disabled = totalItems === 0;
+        }
+    }
+
+    function updateCheckoutSummary() {
+        const summarySubtotal = document.getElementById('summarySubtotal');
+        const summaryShipping = document.getElementById('summaryShipping');
+        const summaryGrandTotal = document.getElementById('summaryGrandTotal');
+        const placeOrderTotal = document.getElementById('placeOrderTotal');
+
+        if (!summarySubtotal) return;
+
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const shippingFee = total > 0 ? 25.00 : 0.00;
+        const grandTotal = total + shippingFee;
+
+        summarySubtotal.textContent = formatPrice(total);
+        summaryShipping.textContent = total > 0 ? formatPrice(shippingFee) : "N/A";
+        summaryGrandTotal.textContent = formatPrice(grandTotal);
+        if (placeOrderTotal) {
+            placeOrderTotal.textContent = formatPrice(grandTotal);
+        }
+    }
+    
+    function addToCart(id, name, price, img) {
+        const existingItem = cart.find(item => item.id === id);
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({ id: id, name: name, price: price, img: img, quantity: 1 });
+        }
+
+        updateCartCount();
+        renderCart();
+    }
+
+    function updateQuantity(id, newQuantity) {
+        const item = cart.find(i => i.id === id); 
+        let quantity = parseInt(newQuantity, 10);
+
+        if (item) {
+            if (quantity < 1 || isNaN(quantity)) {
+                cart = cart.filter(i => i.id !== id);
+            } else {
+                item.quantity = quantity;
+            }
+        }
+
+        updateCartCount();
+        renderCart();
+        updateCheckoutSummary();
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(item => item.id !== id);
+        updateCartCount();
+        renderCart();
+        updateCheckoutSummary();
+    }
+
+    function updateRangeValues() {
+        const minRange = document.getElementById('minRange');
+        const maxRange = document.getElementById('maxRange');
+        const minValueSpan = document.getElementById('minValue');
+        const maxValueSpan = document.getElementById('maxValue');
+
+        minValueSpan.textContent = minRange.value;
+        maxValueSpan.textContent = maxRange.value;
+    }
+    
+    function toggleProductView() {
+        const container = document.getElementById('productContainer');
+        container.classList.toggle('list-view');
+        
+        const button = document.getElementById('toggleView');
+        if (container.classList.contains('list-view')) {
+            button.textContent = 'Grid View';
+        } else {
+            button.textContent = 'List View';
+        }
+        renderCart(); 
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        const totalElement = document.getElementById('cart-total');
+
+        if (!container || !totalElement) return;
+
+        container.innerHTML = '';
+
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">Your cart is empty. Add some masterpieces!</td>
+                </tr>
+            `;
+            totalElement.textContent = formatPrice(0);
+            updateCartCount();
+            updateCheckoutSummary();
+            return;
+        }
+
+        let grandTotal = 0;
+
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            grandTotal += itemTotal;
+
+            const row = document.createElement('tr');
+            row.setAttribute('data-item-id', item.id); 
+            row.innerHTML = `
+                <td>
+                    <img src="${item.img}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px; margin-right: 10px;">
+                    ${item.name}
+                </td>
+                <td>${formatPrice(item.price)}</td>
+                <td>
+                    <input type="number" class="form-control form-control-sm" value="${item.quantity}" min="1" style="width: 70px;"
+                           onchange="updateQuantity('${item.id}', this.value)">
+                </td>
+                <td>${formatPrice(itemTotal)}</td>
+                <td>
+                    <button class="btn btn-sm btn-danger remove-from-cart" data-item-id="${item.id}">Remove</button>
+                </td>
+            `;
+            container.appendChild(row);
+        });
+
+        totalElement.textContent = formatPrice(grandTotal);
+        updateCartCount();
+        updateCheckoutSummary();
+        
+        document.querySelectorAll('#cart-items-container .remove-from-cart').forEach(button => {
+            button.onclick = function() {
+                const id = this.dataset.itemId;
+                removeFromCart(id);
+            };
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.card');
+                const id = card.dataset.id;
+                const name = card.dataset.name;
+                const priceText = card.dataset.price;
+                const img = card.dataset.img;
+                
+                const price = parseFloat(priceText);
+
+                addToCart(id, name, price, img);
+            });
+        });
+        
+        document.getElementById('minRange').addEventListener('input', updateRangeValues);
+        document.getElementById('maxRange').addEventListener('input', updateRangeValues);
+
+        document.getElementById('toggleView').addEventListener('click', toggleProductView);
+        
+        updateCartCount();
+        renderCart();
+
+        const paymentForm = document.getElementById('paymentForm');
+        const fullNameInput = document.getElementById('fullName');
+        const fullNameFeedback = document.getElementById('fullNameFeedback');
+        const fullNameValidFeedback = document.getElementById('fullNameValidFeedback');
+
+        if (paymentForm && fullNameInput) {
+            paymentForm.addEventListener('submit', function (event) {
+                let isFormValid = true;
+                
+                if (!this.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    isFormValid = false;
+                }
+
+                const fullNameValue = fullNameInput.value.trim();
+                const isOnlyNumeric = /^\d+$/.test(fullNameValue);
+                const isOnlySpaces = /^\s*$/.test(fullNameValue);
+
+                if (fullNameValue === '' || isOnlySpaces) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    fullNameInput.classList.add('is-invalid');
+                    fullNameInput.classList.remove('is-valid');
+                    fullNameFeedback.textContent = 'Please enter your name.';
+                    fullNameValidFeedback.style.display = 'none';
+                    isFormValid = false;
+                } else if (isOnlyNumeric) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    fullNameInput.classList.add('is-invalid');
+                    fullNameInput.classList.remove('is-valid');
+                    fullNameFeedback.textContent = 'Name cannot be only numbers. Please enter a valid name.';
+                    fullNameValidFeedback.style.display = 'none';
+                    isFormValid = false;
+                } else {
+                    fullNameInput.classList.remove('is-invalid');
+                    fullNameInput.classList.add('is-valid');
+                    fullNameValidFeedback.style.display = 'block';
+                }
+                
+                if (isFormValid && this.checkValidity()) {
+                    event.preventDefault(); 
+                    alert("Order Simulated Successfully! Total: " + document.getElementById('summaryGrandTotal').textContent);
+                    
+                    const cartModal = bootstrap.Modal.getInstance(document.getElementById('cartModal')) || new bootstrap.Modal(document.getElementById('cartModal'));
+                    const checkoutModal = bootstrap.Modal.getInstance(document.getElementById('checkoutModal')) || new bootstrap.Modal(document.getElementById('checkoutModal'));
+                    cartModal.hide();
+                    checkoutModal.hide();
+                    
+                    cart = [];
+                    updateCartCount();
+                    renderCart();
+                    
+                    this.classList.remove('was-validated'); 
+                    this.reset();
+                    fullNameInput.classList.remove('is-invalid', 'is-valid');
+                    fullNameValidFeedback.style.display = 'none';
+                }
+
+                this.classList.add('was-validated');
+            }, false);
+
+            fullNameInput.addEventListener('input', function() {
+                const fullNameValue = this.value.trim();
+                const isOnlyNumeric = /^\d+$/.test(fullNameValue);
+                const isOnlySpaces = /^\s*$/.test(fullNameValue);
+
+                this.setCustomValidity(''); 
+
+                if (fullNameValue === '' || isOnlySpaces) {
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
+                    fullNameFeedback.textContent = 'Please enter your name.';
+                    fullNameValidFeedback.style.display = 'none';
+                } else if (isOnlyNumeric) {
+                    this.setCustomValidity('Invalid name format'); 
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
+                    fullNameFeedback.textContent = 'Name cannot be only numbers. Please enter a valid name.';
+                    fullNameValidFeedback.style.display = 'none';
+                } else {
+                    this.setCustomValidity(''); 
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                    fullNameValidFeedback.style.display = 'block';
+                }
+            });
+        }
+    });
+
+</script>
+</body>
+
+</html>
